@@ -4,7 +4,7 @@
  */
 
 import React, { Component, ErrorInfo, ReactNode } from 'react'
-import { WarningIcon, RetryIcon, HomeIcon, InfoIcon } from './components/ui/Icons'
+import { WarningIcon, RetryIcon, HomeIcon, InfoIcon } from './ui/Icons'
 
 interface Props {
   children: ReactNode
@@ -62,7 +62,7 @@ function DefaultErrorFallback({ error, onReset }: DefaultErrorFallbackProps) {
     <div className="min-h-screen flex items-center justify-center bg-surface-50 px-4">
       <div className="max-w-md w-full text-center animate-fade-in">
         <div className="w-24 h-24 mx-auto mb-8 rounded-2xl bg-red-50 flex items-center justify-center">
-          <WarningIcon size={48} className="text-red-500" aria-hidden="true" />
+          <WarningIcon size={48} className="text-red-500" aria-hidden={true} />
         </div>
 
         <h1 className="text-heading-lg font-bold text-surface-900 mb-3">Something went wrong</h1>
@@ -85,21 +85,21 @@ function DefaultErrorFallback({ error, onReset }: DefaultErrorFallbackProps) {
             onClick={onReset}
             className="btn-primary w-full py-3"
           >
-            <RetryIcon size={20} aria-hidden="true" />
+            <RetryIcon size={20} aria-hidden={true} />
             Try Again
           </button>
           <a
             href="/"
             className="btn-secondary w-full py-3 block"
           >
-            <HomeIcon size={20} aria-hidden="true" />
+            <HomeIcon size={20} aria-hidden={true} />
             Go to Converter
           </a>
         </div>
 
         <div className="mt-8 pt-8 border-t border-surface-200">
           <p className="text-body-sm text-surface-500 flex items-center justify-center gap-1.5">
-            <InfoIcon size={16} aria-hidden="true" />
+            <InfoIcon size={16} aria-hidden={true} />
             If this persists, please refresh the page or try a different file.
           </p>
         </div>
@@ -112,8 +112,6 @@ function DefaultErrorFallback({ error, onReset }: DefaultErrorFallbackProps) {
  * Hook for programmatically triggering error boundary
  */
 export function useErrorHandler() {
-  const [, forceUpdate] = React.useReducer(x => x + 1, 0)
-
   const throwError = React.useCallback((error: Error) => {
     throw error
   }, [])
